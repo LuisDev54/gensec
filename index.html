@@ -418,6 +418,94 @@
     </section>
 
     
+    
+  <section class="gs-section section-padding" id="gs-monitoramento">
+<div class="container gs-wrap">
+<h2 class="section-title">Central de Monitoramento de Crises Globais</h2>
+<p class="gs-note">Eventos naturais registrados pela NASA EONET. Dados ambientais reais, independentes do simulador fictício de alerta.</p>
+<div class="gs-stats"><div><strong id="gs-total">—</strong>Eventos consultados</div><div><strong id="gs-fires">—</strong>Incêndios</div><div><strong id="gs-storms">—</strong>Tempestades</div></div>
+<div class="gs-grid"><div><label for="gs-search">Pesquisar evento</label><input id="gs-search" type="search" placeholder="Ex.: wildfire" disabled></div><div><label for="gs-category">Categoria</label><select id="gs-category" disabled><option value="">Todas</option></select></div></div>
+<div class="gs-toolbar"><button type="button" id="gs-refresh">Atualizar dados</button><span id="gs-status-api" role="status">Aguardando consulta...</span></div>
+<div id="gs-result" class="gs-events" aria-live="polite"></div>
+<p class="gs-note">Fonte: <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA EONET</a>. Até 50 eventos abertos; os contadores se referem somente à consulta. Títulos originais podem estar em inglês.</p>
+</div></section>
+  <section class="gs-section section-padding" id="gs-alertas">
+<div class="container gs-wrap">
+<h2 class="section-title">Nível de Alerta Global</h2>
+<div class="gs-alert">
+<p>GENSEC | STATUS SIMULADO</p>
+<div aria-live="polite">
+<h3 id="gs-status">VERDE — Situação estável</h3>
+<p id="gs-description">Condições normais de segurança.</p>
+</div>
+<div class="gs-bar" aria-hidden="true">
+<div class="gs-progress">
+</div>
+</div>
+<div class="gs-buttons">
+<button type="button" data-level="0" style="--c:#22c55e" aria-pressed="true">Verde</button>
+<button type="button" data-level="1" style="--c:#eab308" aria-pressed="false">Amarelo</button>
+<button type="button" data-level="2" style="--c:#f97316" aria-pressed="false">Laranja</button>
+<button type="button" data-level="3" style="--c:#ef4444" aria-pressed="false">Vermelho</button>
+</div>
+<p class="gs-note">Simulação fictícia, sem relação com ameaças reais.</p>
+</div>
+</div>
+</section>
+  <section class="gs-section section-padding" id="gs-recrutamento">
+<div class="container gs-wrap">
+<h2 class="section-title">Junte-se à Organização</h2>
+<form id="gs-form" class="gs-grid contact-box" novalidate>
+<div class="form-group">
+<label for="gs-nome">Nome completo</label>
+<input id="gs-nome" name="nome" type="text" required aria-describedby="gs-nome-error">
+<small class="gs-error" id="gs-nome-error">
+</small>
+</div>
+<div class="form-group">
+<label for="gs-email">E-mail</label>
+<input id="gs-email" name="email" type="email" required aria-describedby="gs-email-error">
+<small class="gs-error" id="gs-email-error">
+</small>
+</div>
+<div class="form-group">
+<label for="gs-idade">Idade</label>
+<input id="gs-idade" name="idade" type="number" required min="18" max="120" aria-describedby="gs-idade-error">
+<small class="gs-error" id="gs-idade-error">
+</small>
+</div>
+<div class="form-group">
+<label for="gs-nacionalidade">Nacionalidade</label>
+<input id="gs-nacionalidade" name="nacionalidade" type="text" required aria-describedby="gs-nacionalidade-error">
+<small class="gs-error" id="gs-nacionalidade-error">
+</small>
+</div>
+<div class="gs-wide">
+<label for="gs-area">Área de interesse</label>
+<select id="gs-area" name="area" required aria-describedby="gs-area-error">
+<option value="">Selecione</option>
+<option>Tecnologia</option>
+<option>Inteligência</option>
+<option>Logística</option>
+<option>Defesa</option>
+</select>
+<small class="gs-error" id="gs-area-error">
+</small>
+</div>
+<div class="gs-wide">
+<label for="gs-motivacao">Motivação</label>
+<textarea id="gs-motivacao" name="motivacao" rows="5" maxlength="1000" required aria-describedby="gs-motivacao-error">
+</textarea>
+<small class="gs-error" id="gs-motivacao-error">
+</small>
+</div>
+<p class="gs-wide gs-note">Use dados fictícios. Nenhum dado será enviado ou armazenado.</p>
+<button class="gs-wide btn btn-primary" type="submit">Enviar candidatura</button>
+</form>
+<div class="gs-success" id="gs-success" role="status" hidden>
+</div>
+</div>
+</section>
     <footer class="footer-section">
         <div class="container footer-content">
             <div class="footer-brand">
@@ -433,6 +521,9 @@
                     <li><a href="#projetos">Nossos Projetos</a></li>
                     <li><a href="#sobre-nos">Sobre Nós</a></li>
                     <li><a href="#patrocinadores">Patrocinadores</a></li>
+                    <li><a href="#gs-monitoramento">Monitoramento</a></li>
+                    <li><a href="#gs-alertas">Alertas</a></li>
+                    <li><a href="#gs-recrutamento">Recrutamento</a></li>
                 </ul>
             </div>
         </div>
