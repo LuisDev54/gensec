@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const root = document;
   document.querySelectorAll('.nav-menu a').forEach(a => a.addEventListener('click', () => { document.getElementById('menu-toggle').checked = false; }));
-  // NASA EONET: consulta, filtros e cache local da última resposta.
+  
   const $ = id => document.getElementById(id);
   const search=$('gs-search'), select=$('gs-category'), result=$('gs-result');
   const refresh=$('gs-refresh'), status=$('gs-status-api');
@@ -58,11 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }finally{clearTimeout(timer);refresh.disabled=false;}
   }
   search.addEventListener('input',render);select.addEventListener('change',render);refresh.addEventListener('click',load);load();
-  // Simulação de alerta: manipulação dinâmica de texto e CSS.
+  
   const levels=[['VERDE — Situação estável','Condições normais de segurança.','#22c55e'],['AMARELO — Estado de atenção','Monitoramento preventivo intensificado.','#eab308'],['LARANJA — Alerta elevado','Cenário simulado de instabilidade.','#f97316'],['VERMELHO — Estado crítico','Cenário fictício de emergência.','#ef4444']];
   const buttons=root.querySelectorAll('[data-level]');
   buttons.forEach(button=>button.addEventListener('click',()=>{const i=Number(button.dataset.level),[title,description,color]=levels[i];$('gs-status').textContent=title;$('gs-description').textContent=description;root.querySelector('.gs-alert').style.setProperty('--alert',color);root.querySelector('.gs-progress').style.width=(i+1)*25+'%';buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}));
-  // Formulário local: nenhum envio de informações pessoais.
+  
   const form=$('gs-form'), success=$('gs-success'), fields=[...form.querySelectorAll('input,select,textarea')];
   function validate(field){const v=field.value.trim();let error='';switch(field.name){case 'nome':if(v.split(/\s+/).length<2||v.length<3)error='Informe o nome completo.';break;case 'email':if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))error='Informe um e-mail válido.';break;case 'idade':if(!v||!Number.isInteger(Number(v))||Number(v)<18||Number(v)>120)error='Informe uma idade entre 18 e 120 anos.';break;case 'nacionalidade':if(v.length<3)error='Informe a nacionalidade.';break;case 'area':if(!v)error='Selecione uma área.';break;case 'motivacao':if(v.length<20||v.length>1000)error='Escreva entre 20 e 1000 caracteres.';break;}$(field.id+'-error').textContent=error;field.classList.toggle('gs-invalid',!!error);field.classList.toggle('gs-valid',!error);field.setAttribute('aria-invalid',String(!!error));return !error;}
   fields.forEach(field=>['input','change'].forEach(event=>field.addEventListener(event,()=>{success.hidden=true;validate(field);})));
